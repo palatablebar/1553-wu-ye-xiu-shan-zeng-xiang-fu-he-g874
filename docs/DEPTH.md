@@ -16,6 +16,7 @@ AI/ML · 传统ML · 中型
 | M6 | 项目分组 | 差异定位和外推审查 | `src/scopebill/building_portfolio/service.py` | `tests/test_building_portfolio.py` |
 | M7 | 复量预算 | 硬规则与额度分配 | `src/scopebill/survey_budget/service.py` | `tests/test_survey_budget.py` |
 | M8 | 价证登记 | 单据及额度证据 | `src/scopebill/price_evidence/service.py` | `tests/test_price_evidence.py` |
+| M9 | 续价催办 | 到期风险与催办留档 | `src/scopebill/renewal_reminder/service.py` | `tests/test_renewal_reminder.py` |
 
 ## 深度登记
 
@@ -30,3 +31,7 @@ AI/ML · 传统ML · 中型
 | TRAP-44 | 校准样本不足 | 分派前转人工判读并保留原因 | `src/scopebill/addendum_replay/service.py` | `tests/test_addendum_replay.py::test_empty_calibration_requires_review` |
 | TRAP-53 | 单条推断与混批 | 复用冻结参数，各条估计完全一致 | `src/scopebill/change_scorecard/service.py` | `tests/test_change_scorecard.py::test_input_batch_invariance` |
 | TRAP-54 | 特征版本与模型不配对 | 拒绝继续推断并要求重拟合 | `src/scopebill/change_scorecard/service.py` | `tests/test_change_scorecard.py::test_mismatched_model_input_version_fails` |
+| TRAP-55 | 失效后才到的回执 | 不回填为成功，仍计到期未获有效报价并留痕 | `src/scopebill/renewal_reminder/windows.py` | `tests/test_renewal_reminder.py::test_late_receipt_is_not_backfilled_as_success` |
+| TRAP-56 | 已发催办遇新报价 | 已发永久留档不可撤销，仅未发可被覆盖复量日的新报价撤销 | `src/scopebill/renewal_reminder/service.py` | `tests/test_renewal_reminder.py::test_issued_reminder_is_archived_even_after_renewal_arrives` |
+| TRAP-57 | 同份报价重跑 | 凭证号稳定，已发不重复签发 | `src/scopebill/renewal_reminder/service.py` | `tests/test_renewal_reminder.py::test_rerun_same_quote_does_not_duplicate_reminder` |
+| TRAP-58 | 缺可比/单一类样本 | 不自动签发，整批转人工并保留原因 | `src/scopebill/renewal_reminder/risk_model.py` | `tests/test_renewal_reminder.py::test_insufficient_comparable_samples_go_manual` |

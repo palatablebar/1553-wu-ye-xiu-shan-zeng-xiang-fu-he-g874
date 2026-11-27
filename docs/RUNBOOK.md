@@ -16,3 +16,18 @@ docker compose exec -T app python -m scopebill.entry evaluate --input sample_dat
 ```
 
 在网页筛选单号、作业区或原因，点击结果中的单号查看完整字段与处置证据。下载 JSON 可检视结果、对照原始资料摘要和模型特征版本。
+
+## 续价催办独立核算
+
+续价催办（M9）以报价催办案为输入，不依赖增项签单管线，可在 Python 中直接关账核算：
+
+```python
+from scopebill.renewal_reminder import run_reminders, find_voucher, ledger_check, reminder_evidence
+
+ledger = run_reminders(cases, as_of=96)          # cases 为 QuoteCase 列表
+find_voucher(ledger, 'SC-1101')                  # 价证登记逐笔回查催办凭证
+ledger_check(ledger)                             # 凭证守恒与已发集合核对
+reminder_evidence(ledger)                        # 中文核对证据行
+```
+
+重跑同一班次时把上一班的 `ledger` 作为 `prior=` 传入：同份报价沿用原凭证号不重复签发，已发催办永久留档；缺可比样本时 `model_status` 非 `READY`，当班件转人工且不自动签发。回归见 `pytest tests/test_renewal_reminder.py`。
